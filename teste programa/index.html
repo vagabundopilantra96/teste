@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fogão de Casa — Receitas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topo">
+    <div class="topo-conteudo">
+      <h1>Fogão de Casa</h1>
+      <p>receitas simples, do jeito que a gente realmente cozinha</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="barra-busca">
+      <input
+        type="text"
+        id="campo-busca"
+        placeholder="Buscar por nome ou ingrediente..."
+      />
+      <div class="filtros" id="filtros">
+        <!-- botões de categoria são criados pelo JavaScript -->
+      </div>
+    </section>
+
+    <section id="lista-receitas" class="grade-receitas">
+      <!-- os cards de receita são criados pelo JavaScript -->
+    </section>
+
+    <p id="mensagem-vazio" class="mensagem-vazio" hidden>
+      Nenhuma receita encontrada. Tente outro termo.
+    </p>
+  </main>
+
+  <!-- Modal de detalhes da receita -->
+  <div id="modal-fundo" class="modal-fundo" hidden>
+    <div class="modal-caixa">
+      <button id="fechar-modal" class="fechar-modal" aria-label="Fechar">&times;</button>
+      <div id="modal-conteudo"></div>
+    </div>
+  </div>
+
+  <footer class="rodape">
+    <p>Feito com JavaScript puro — edite <code>recipes.js</code> para adicionar suas receitas.</p>
+  </footer>
+
+  <script src="recipes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

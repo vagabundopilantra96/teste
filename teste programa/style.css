@@ -1,0 +1,244 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Karla:wght@400;500;700&display=swap");
+
+:root {
+  --papel: #faf6ee;
+  --tinta: #2b2620;
+  --verde: #3c4d3a;
+  --mostarda: #c98a2c;
+  --linha: #e2d9c6;
+  --branco-cartao: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font-family: "Karla", sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: "Fraunces", serif;
+  margin: 0;
+}
+
+/* ---------- Cabeçalho ---------- */
+.topo {
+  background: var(--verde);
+  color: var(--papel);
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.topo h1 {
+  font-size: 2.6rem;
+  font-weight: 700;
+}
+
+.topo p {
+  margin-top: 8px;
+  opacity: 0.85;
+  font-style: italic;
+}
+
+/* ---------- Busca e filtros ---------- */
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+.barra-busca {
+  margin-bottom: 32px;
+}
+
+#campo-busca {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 1rem;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  font-family: "Karla", sans-serif;
+  background: var(--branco-cartao);
+}
+
+#campo-busca:focus {
+  outline: 3px solid var(--mostarda);
+  outline-offset: 1px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.botao-filtro {
+  padding: 8px 16px;
+  border: 1px solid var(--verde);
+  background: transparent;
+  color: var(--verde);
+  border-radius: 999px;
+  font-family: "Karla", sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.botao-filtro:hover {
+  background: rgba(60, 77, 58, 0.08);
+}
+
+.botao-filtro.ativo {
+  background: var(--verde);
+  color: var(--papel);
+}
+
+/* ---------- Grade de receitas ---------- */
+.grade-receitas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.card-receita {
+  background: var(--branco-cartao);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-receita:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(43, 38, 32, 0.1);
+}
+
+.card-receita img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-info {
+  padding: 14px 16px 18px;
+}
+
+.card-categoria {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mostarda);
+  margin-bottom: 6px;
+}
+
+.card-info h2 {
+  font-size: 1.2rem;
+}
+
+.card-tempo {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: #6b6255;
+}
+
+.mensagem-vazia {
+  text-align: center;
+  color: #6b6255;
+  margin-top: 40px;
+}
+
+/* ---------- Modal ---------- */
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(43, 38, 32, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.modal-fundo[hidden] {
+  display: none;
+}
+
+.modal-caixa {
+  background: var(--branco-cartao);
+  border-radius: 14px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+  padding: 24px;
+}
+
+.fechar-modal {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: var(--papel);
+  border: 1px solid var(--linha);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-imagem {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.modal-caixa h2 {
+  font-size: 1.5rem;
+  margin-top: 4px;
+}
+
+.modal-caixa h3 {
+  margin-top: 20px;
+  font-size: 1rem;
+  color: var(--verde);
+}
+
+.modal-caixa ul,
+.modal-caixa ol {
+  padding-left: 20px;
+  line-height: 1.7;
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  text-align: center;
+  padding: 24px;
+  font-size: 0.8rem;
+  color: #8a8171;
+}
+
+.rodape code {
+  background: var(--linha);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 480px) {
+  .topo h1 {
+    font-size: 2rem;
+  }
+}
